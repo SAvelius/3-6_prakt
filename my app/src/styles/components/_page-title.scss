@@ -1,26 +1,60 @@
 @use '../variables' as *;
 @use '../mixins' as *;
 
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 0 12px;
+}
+
 .page-title {
-  font-size: 28px;
-  font-weight: bold;
-  padding: 24px 0;
-  position: relative;
-  
-  &::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    height: 32px;
-    width: 4px;
-    background-color: $color-primary;
-  }
+  margin: 0;
   padding-left: 12px;
-  
-  @include tablet {
-    font-size: 32px;
-    padding: 32px 0 32px 16px;
+  border-left: 3px solid $color-accent;
+  color: #1b1c21;
+  font-size: clamp(20px, 1vw + 16px, 24px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.page-actions {
+  display: none;
+}
+
+.action-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: clamp(12px, 0.25vw + 11px, 13px);
+  white-space: nowrap;
+  transition: opacity 180ms ease;
+
+  &:hover {
+    opacity: 0.65;
+  }
+
+  img {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@include desktop {
+  .page-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin: 26px 0 12px;
+  }
+
+  .page-title {
+    font-size: clamp(22px, 0.45vw + 17px, 24px);
+  }
+
+  .page-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
   }
 }

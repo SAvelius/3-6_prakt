@@ -4,68 +4,117 @@
 .article {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-
-  @include tablet {
-    flex-direction: row;
-    align-items: flex-start;
-  }
+  gap: 12px;
+  align-items: flex-start;
 
   &__content {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-
-    @include tablet {
-      flex: 1;
-    }
+    gap: 10px;
+    min-width: 0;
   }
 
   &__text {
-    font-size: 15px;
-    line-height: 1.6;
-    color: #4a5568;
+    margin: 0;
+    color: #45454a;
+    font-size: clamp(13px, 1.05vw + 9px, 16px);
+    line-height: 1.5;
 
     &--hidden {
       display: none;
-      
-      @include desktop {
-        display: block;
-      }
+    }
+
+    &--visible {
+      display: block;
     }
   }
 
   &__read-more {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-weight: bold;
-    font-size: 14px;
-    color: $color-text-main;
-    
-    @include desktop {
-      display: none;
+    align-self: flex-start;
+    gap: 7px;
+    padding: 0;
+    color: #1b1c21;
+    font-size: clamp(12px, 0.55vw + 10px, 14px);
+    line-height: 1.4;
+    background: transparent;
+    transition: opacity 180ms ease;
+
+    &:hover {
+      opacity: 0.65;
     }
   }
 
   &__read-more-icon {
-    color: $color-primary;
-    font-size: 12px;
-  }
-
-  &__image-wrapper {
-    @include tablet {
-      flex: 0 0 300px;
-    }
-    @include desktop {
-      flex: 0 0 500px;
-    }
+    color: #41d9c2;
+    font-size: 15px;
+    line-height: 1;
   }
 
   &__image {
     width: 100%;
-    height: auto;
-    border-radius: 12px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      aspect-ratio: 1.78 / 1;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+  }
+}
+
+@include tablet {
+  .article {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .article__content {
+    flex: 1 1 48%;
+  }
+
+  .article__image {
+    flex: 1 1 52%;
+  }
+
+  .article__text {
+    font-size: clamp(14px, 0.45vw + 11px, 16px);
+  }
+
+  .article__text--hidden {
     display: block;
+  }
+
+  .article__image img {
+    aspect-ratio: 1.72 / 1;
+  }
+}
+
+@include desktop {
+  .article {
+    gap: 24px;
+  }
+
+  .article__content {
+    flex: 0 0 48%;
+  }
+
+  .article__text {
+    font-size: clamp(14px, 0.35vw + 12px, 16px);
+    line-height: 1.55;
+  }
+
+  .article__text--hidden {
+    display: block;
+  }
+
+  .article__image {
+    flex: 1;
+  }
+
+  .article__image img {
+    aspect-ratio: 1.72 / 1;
   }
 }
