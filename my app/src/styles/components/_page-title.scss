@@ -46,15 +46,21 @@
     align-items: center;
     justify-content: space-between;
     margin: 26px 0 12px;
+    // small left padding so the teal stripe has a tiny breathing room after sidebar
+    padding-left: 0;
   }
 
   .page-title {
     font-size: clamp(22px, 0.45vw + 17px, 24px);
+    // teal stripe sits at the left edge of the content area
+    padding-left: 16px;
+    border-left: 3px solid $color-accent;
   }
 
   .page-actions {
     display: flex;
     align-items: center;
     gap: 20px;
+    padding-right: 0;
   }
 }

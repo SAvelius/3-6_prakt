@@ -2,162 +2,102 @@
 @use '../mixins' as *;
 
 .header {
-  min-height: 64px;
-  padding: 10px 0;
-  background: #fff;
+  display: flex;
+  min-height: 80px;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 16px;
   border-bottom: 1px solid $color-border;
+  background: $color-white;
 
-  &__container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 0 14px;
+  @include tablet {
+    gap: 18px;
+    padding: 18px 24px;
+    min-height: 88px;
   }
 
-  &__brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-  }
-
-  &__logo {
-    display: block;
-    width: 66px;
-    flex: 0 0 66px;
-
-    img {
-      width: 100%;
-      height: auto;
-    }
+  @include desktop {
+    display: none;
   }
 
   &__burger {
-    display: inline-flex;
+    display: flex;
     flex-direction: column;
-    gap: 3px;
-    width: 26px;
-    height: 26px;
-    flex-basis: 26px;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: $color-primary;
+    flex-shrink: 0;
+
+    &-line {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: #fff;
+      border-radius: 1px;
+    }
   }
 
-  &__burger-line {
-    display: block;
-    width: 12px;
-    height: 1.5px;
-    border-radius: 2px;
-    background: #fff;
-  }
-
-  // Right group: contacts + divider + actions
-  &__right {
+  &__logo {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-left: auto;
-  }
 
-  &__contacts {
-    display: none;
-    align-items: center;
-    gap: 8px;
-  }
-
-  &__contacts .round-button {
-    width: 26px;
-    height: 26px;
-    flex-basis: 26px;
-  }
-
-  &__contacts img {
-    width: 26px;
-    height: 26px;
-    object-fit: contain;
+    img {
+      width: 110px;
+      height: auto;
+    }
   }
 
   &__divider {
     display: none;
     width: 1px;
-    height: 28px;
+    height: 32px;
     background: $color-border;
     flex-shrink: 0;
+
+    @include tablet {
+      display: block;
+    }
   }
 
   &__actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 14px;
+    margin-left: auto;
+
+    @include tablet {
+      gap: 16px;
+    }
   }
 
-  &__action {
+  &__contacts {
+    display: none;
+    align-items: center;
+    gap: 14px;
+
+    @include tablet {
+      display: flex;
+    }
+  }
+
+  .round-button {
     display: flex;
     align-items: center;
-    gap: 5px;
-    font-size: clamp(11px, 0.35vw + 10px, 13px);
-    white-space: nowrap;
-    transition: opacity 180ms ease;
-
-    &:hover {
-      opacity: 0.65;
-    }
-
-    span {
-      display: none;
-    }
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: $color-primary;
+    flex-shrink: 0;
 
     img {
-      width: 26px;
-      height: 26px;
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
     }
-  }
-}
-
-// Tablet: show contacts (5 buttons total with actions)
-@include tablet {
-  .header {
-    padding: 12px 0;
-  }
-
-  .header__container {
-    padding: 0 20px;
-    gap: 10px;
-  }
-
-  .header__brand {
-    gap: 14px;
-  }
-
-  .header__logo {
-    padding-left: 10px;
-    border-left: 1px solid $color-border;
-  }
-
-  .header__right {
-    gap: 12px;
-  }
-
-  .header__contacts {
-    display: flex;
-  }
-
-  .header__divider {
-    display: block;
-  }
-
-  .header__action {
-    font-size: clamp(12px, 0.25vw + 11px, 13px);
-
-    img {
-      width: 28px;
-      height: 28px;
-    }
-  }
-}
-
-// Desktop: hide header (sidebar + page-actions used instead)
-@include desktop {
-  .header {
-    display: none;
   }
 }

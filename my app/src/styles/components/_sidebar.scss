@@ -278,12 +278,19 @@
 @include desktop {
   .sidebar {
     max-width: none;
+    width: 320px;
     transform: translateX(0);
+    box-shadow: none;
+    border-right: none; // no gap — content starts immediately
+    padding-right: 22px;
   }
 
-  .sidebar__close,
-  .sidebar__search {
+  .sidebar__close {
     display: none;
+  }
+
+  .sidebar__search {
+    display: inline-flex;
   }
 
   .sidebar-reopen,

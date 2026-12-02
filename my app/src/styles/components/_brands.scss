@@ -1,0 +1,181 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.brands {
+  margin-top: 24px;
+  margin-bottom: 32px;
+
+  &__title {
+    margin: 0 0 16px;
+    color: $color-text-muted;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  &__slider {
+    margin: 0 -14px;
+    padding: 0 14px 28px;
+    overflow: hidden;
+  }
+
+  // Mobile: swiper-wrapper is flex (Swiper handles it)
+  .swiper-wrapper {
+    display: flex;
+  }
+
+  .swiper-slide {
+    width: auto;
+    height: auto;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 220px;
+    min-height: 72px;
+    padding: 0 16px;
+    background: $color-white;
+    border: 1px solid #e6e6e6;
+    border-radius: 6px;
+    box-sizing: border-box;
+  }
+
+&__logo {
+    max-height: 28px;
+    max-width: 120px;
+    object-fit: contain;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+
+    &--lenovo { color: #e2231a; font-family: Arial, sans-serif; }
+    &--samsung { color: #1428a0; font-style: italic; letter-spacing: -0.5px; font-size: 15px; }
+    &--bosch { color: #e20015; font-size: 16px; }
+    &--hp { color: #0096d6; font-size: 22px; font-weight: 700; }
+    &--acer { color: #83b81a; font-style: italic; }
+    &--viewsonic { color: #222; font-size: 14px; }
+    &--sony { color: #000; letter-spacing: 2px; font-size: 16px; }
+    &--apple { color: #555; font-size: 22px; }
+  }
+
+  &__arrow {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: transparent;
+
+    img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+  }
+
+  .swiper-pagination {
+    bottom: 0 !important;
+  }
+
+  .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    margin: 0 5px !important;
+    background: #ddd;
+    opacity: 1;
+  }
+
+  .swiper-pagination-bullet-active {
+    background: #b5b6bc;
+  }
+
+  &__more {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 0;
+    color: $color-text-main;
+    font-size: 14px;
+    background: transparent;
+    cursor: pointer;
+
+    &:hover {
+      opacity: 0.65;
+    }
+
+    &-icon {
+      color: $color-accent;
+    }
+  }
+}
+
+// Tablet: grid 3 cols, show 6
+@include tablet {
+  .brands {
+    &__slider {
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: visible !important;
+    }
+
+    .swiper-wrapper {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 16px !important;
+      width: 100% !important;
+      transform: none !important;
+    }
+
+    .swiper-slide,
+    .brands__item {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+    }
+
+    .swiper-slide:nth-child(n + 7) {
+      display: none !important;
+    }
+
+    &--expanded .swiper-slide:nth-child(n + 7) {
+      display: block !important;
+    }
+
+    .swiper-pagination {
+      display: none !important;
+    }
+
+    &__more {
+      display: inline-flex;
+    }
+  }
+}
+
+// Desktop: grid 4 cols, show 8
+@include desktop {
+  .brands {
+    .swiper-wrapper {
+      grid-template-columns: repeat(4, 1fr) !important;
+    }
+
+    .swiper-slide:nth-child(n + 7) {
+      display: block !important;
+    }
+
+    .swiper-slide:nth-child(n + 9) {
+      display: none !important;
+    }
+
+    &--expanded .swiper-slide:nth-child(n + 9) {
+      display: block !important;
+    }
+  }
+}

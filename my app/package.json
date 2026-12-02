@@ -23,5 +23,8 @@
     "> 1%",
     "last 2 versions",
     "not dead"
-  ]
+  ],
+  "dependencies": {
+    "swiper": "^11.1.15"
+  }
 }

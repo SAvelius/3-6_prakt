@@ -1,0 +1,159 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.modal {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  background: rgba(27, 28, 33, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms ease, visibility 220ms ease;
+
+  &--open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &__dialog {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    height: 100%;
+    overflow-y: auto;
+    padding: 24px 20px 32px;
+    background: $color-white;
+    box-shadow: -8px 0 32px rgba(14, 24, 80, 0.12);
+    transform: translateX(100%);
+    transition: transform 260ms ease;
+
+    .modal--open & {
+      transform: translateX(0);
+    }
+  }
+
+  &__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    background: $color-primary;
+    color: #fff;
+    transition: opacity 160ms ease;
+
+    &:hover {
+      opacity: 0.85;
+    }
+
+    svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+    }
+  }
+
+  &__title {
+    margin: 0 0 20px;
+    padding-left: 12px;
+    border-left: 3px solid $color-accent;
+    color: $color-text-main;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__input,
+  &__textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid $color-border;
+    border-radius: 8px;
+    background: $color-white;
+    color: $color-text-main;
+    font: inherit;
+    font-size: 15px;
+    transition: border-color 160ms ease;
+
+    &::placeholder {
+      color: #b0b0b5;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+    }
+  }
+
+  &__textarea {
+    min-height: 110px;
+    resize: vertical;
+  }
+
+  &__policy {
+    margin: 8px 0 4px;
+    color: $color-text-muted;
+    font-size: 13px;
+    line-height: 1.45;
+
+    a {
+      color: $color-primary;
+    }
+  }
+
+  &__submit {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-end;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 22px;
+    background: $color-primary;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    transition: opacity 160ms ease;
+
+    &:hover {
+      opacity: 0.88;
+    }
+
+    svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+}
+
+@include tablet {
+  .modal {
+    &__dialog {
+      max-width: 420px;
+      padding: 28px 28px 36px;
+    }
+
+    &__title {
+      font-size: 24px;
+    }
+  }
+}

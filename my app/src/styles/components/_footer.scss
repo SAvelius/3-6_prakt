@@ -1,0 +1,53 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+  padding: 24px 16px 32px;
+  border-top: 1px solid rgba($color-border, 0.65);
+  color: $color-text-muted;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+
+  @include tablet {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 24px 32px;
+    text-align: left;
+  }
+
+  // same left offset as main content after sidebar
+  @include desktop {
+    padding: 24px 0 32px;
+    margin-left: 0;
+  }
+
+  &__copy {
+    margin: 0;
+  }
+
+  &__link {
+    color: $color-text-muted;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $color-text-main;
+    }
+  }
+
+  &__disclaimer {
+    margin: 0;
+    max-width: 280px;
+
+    @include tablet {
+      text-align: right;
+    }
+  }
+}
