@@ -193,8 +193,6 @@ app.innerHTML = `
           <span class="brands__more-text">Показать все</span>
         </button>
       </section>
-    </div>
-  </main>
 
       <section class="devices" id="devices">
         <h2 class="devices__title">Ремонт различных видов техники</h2>
@@ -358,6 +356,8 @@ app.innerHTML = `
         <a href="#" class="footer__link">Политика конфиденциальности</a>
         <p class="footer__disclaimer">Информация, размещенная на данной странице, не является публичной офертой</p>
       </footer>
+    </div>
+  </main>
 
   <!-- Modal: Заказать звонок -->
   <div class="modal" id="modalCall" aria-hidden="true">
@@ -503,21 +503,6 @@ const brandsMoreIcon = brandsMoreBtn?.querySelector('.brands__more-icon')
 
 let brandsSwiper = null
 
-if (window.innerWidth < 768) {
-  brandsSwiper = new Swiper('.brands__slider', {
-    modules: [Pagination],
-    slidesPerView: 'auto',
-    spaceBetween: 16,
-    observer: true,
-    observeParents: true,
-    pagination: {
-      el: '.brands .swiper-pagination',
-      clickable: true,
-      type: 'bullets',
-    },
-  })
-}
-
 brandsMoreBtn?.addEventListener('click', () => {
   const isExpanded = brandsSection.classList.toggle('brands--expanded')
   if (isExpanded) {
@@ -552,7 +537,6 @@ function closeModal(modal) {
 // Open call modal (phone icons)
 document.querySelectorAll('[aria-label="Позвонить"], a[href^="tel:"]').forEach((el) => {
   el.addEventListener('click', (e) => {
-    // only intercept the icon buttons, not actual tel links if needed
     if (el.closest('.header__contacts, .contact-buttons, .header__right')) {
       e.preventDefault()
       openModal(modalCall)
@@ -599,6 +583,33 @@ document.querySelectorAll('.modal__form').forEach((form) => {
 })
 
 
+// ===== Responsive sliders (init on mobile, destroy on tablet/desktop) =====
+const mobileBreakpoint = window.matchMedia('(max-width: 767.98px)')
+
+function initSwiper(selector) {
+  return new Swiper(selector, {
+    modules: [Pagination],
+    slidesPerView: 'auto',
+    spaceBetween: 16,
+    observer: true,
+    observeParents: true,
+    pagination: {
+      el: `${selector} .swiper-pagination`,
+      clickable: true,
+      type: 'bullets',
+    },
+  })
+}
+
+function syncBrandsSwiper() {
+  if (mobileBreakpoint.matches) {
+    if (!brandsSwiper) brandsSwiper = initSwiper('.brands__slider')
+  } else if (brandsSwiper) {
+    brandsSwiper.destroy(true, true)
+    brandsSwiper = null
+  }
+}
+
 // ===== Devices block =====
 const devicesSection = document.querySelector('.devices')
 const devicesMoreBtn = document.querySelector('#devicesMoreBtn')
@@ -607,24 +618,13 @@ const devicesMoreIcon = devicesMoreBtn?.querySelector('.devices__more-icon')
 
 let devicesSwiper = null
 
-function initDevicesSwiper() {
-  if (devicesSwiper || window.innerWidth >= 768) return
-  devicesSwiper = new Swiper('.devices__slider', {
-    modules: [Pagination],
-    slidesPerView: 'auto',
-    spaceBetween: 16,
-    observer: true,
-    observeParents: true,
-    pagination: {
-      el: '.devices .swiper-pagination',
-      clickable: true,
-      type: 'bullets',
-    },
-  })
-}
-
-if (window.innerWidth < 768) {
-  initDevicesSwiper()
+function syncDevicesSwiper() {
+  if (mobileBreakpoint.matches) {
+    if (!devicesSwiper) devicesSwiper = initSwiper('.devices__slider')
+  } else if (devicesSwiper) {
+    devicesSwiper.destroy(true, true)
+    devicesSwiper = null
+  }
 }
 
 devicesMoreBtn?.addEventListener('click', () => {
@@ -636,28 +636,26 @@ devicesMoreBtn?.addEventListener('click', () => {
     devicesMoreText.textContent = 'Показать все'
     devicesMoreIcon.textContent = '⌄'
   }
+  if (devicesSwiper) devicesSwiper.update()
 })
-
 
 // ===== Prices slider (mobile only) =====
 let pricesSwiper = null
 
-function initPricesSwiper() {
-  if (pricesSwiper || window.innerWidth >= 768) return
-  pricesSwiper = new Swiper('.prices__slider', {
-    modules: [Pagination],
-    slidesPerView: 'auto',
-    spaceBetween: 16,
-    observer: true,
-    observeParents: true,
-    pagination: {
-      el: '.prices .swiper-pagination',
-      clickable: true,
-      type: 'bullets',
-    },
-  })
+function syncPricesSwiper() {
+  if (mobileBreakpoint.matches) {
+    if (!pricesSwiper) pricesSwiper = initSwiper('.prices__slider')
+  } else if (pricesSwiper) {
+    pricesSwiper.destroy(true, true)
+    pricesSwiper = null
+  }
 }
 
-if (window.innerWidth < 768) {
-  initPricesSwiper()
+function syncMobileSliders() {
+  syncBrandsSwiper()
+  syncDevicesSwiper()
+  syncPricesSwiper()
 }
+
+mobileBreakpoint.addEventListener('change', syncMobileSliders)
+syncMobileSliders()

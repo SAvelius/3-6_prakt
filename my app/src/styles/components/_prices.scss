@@ -14,9 +14,9 @@
     text-transform: uppercase;
   }
 
-  &__slider {
+  &__slider.swiper {
     margin: 0 -14px;
-    padding: 0 14px 28px;
+    padding: 0 14px 36px;
     overflow: hidden;
   }
 
@@ -33,7 +33,7 @@
     display: flex;
     flex-direction: column;
     width: 220px;
-    min-height: 150px;
+    height: 200px;
     padding: 14px;
     background: $color-white;
     border: 1px solid #e6e6e6;
