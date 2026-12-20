@@ -537,7 +537,7 @@ function closeModal(modal) {
 // Open call modal (phone icons)
 document.querySelectorAll('[aria-label="Позвонить"], a[href^="tel:"]').forEach((el) => {
   el.addEventListener('click', (e) => {
-    if (el.closest('.header__contacts, .contact-buttons, .header__right')) {
+    if (el.closest('.header__contacts, .contact-buttons')) {
       e.preventDefault()
       openModal(modalCall)
     }

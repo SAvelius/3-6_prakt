@@ -41,26 +41,12 @@
     background: $color-white;
     border: 1px solid #e6e6e6;
     border-radius: 6px;
-    box-sizing: border-box;
   }
 
-&__logo {
+  &__logo {
     max-height: 28px;
     max-width: 120px;
     object-fit: contain;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.2;
-    white-space: nowrap;
-
-    &--lenovo { color: #e2231a; font-family: Arial, sans-serif; }
-    &--samsung { color: #1428a0; font-style: italic; letter-spacing: -0.5px; font-size: 15px; }
-    &--bosch { color: #e20015; font-size: 16px; }
-    &--hp { color: #0096d6; font-size: 22px; font-weight: 700; }
-    &--acer { color: #83b81a; font-style: italic; }
-    &--viewsonic { color: #222; font-size: 14px; }
-    &--sony { color: #000; letter-spacing: 2px; font-size: 16px; }
-    &--apple { color: #555; font-size: 22px; }
   }
 
   &__arrow {
